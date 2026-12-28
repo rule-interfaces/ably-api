@@ -1,0 +1,86 @@
+import Coder_Macros
+public import JSON
+public import JSON_Macros
+
+extension Ably.Control {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AzureFunctionRulePost: Hashable, Sendable, JSON.Coded {
+        @Named("ruleType")
+        public let ruleType: Ably.Control.AzureFunctionRulePost.RuleType
+        @Named("requestMode")
+        public var requestMode: String
+        public var source: Ably.Control.RuleSource
+        public var target: Ably.Control.AzureFunctionRulePost.Target
+        public var status: String?
+
+        public init(requestMode: String, source: Ably.Control.RuleSource, target: Ably.Control.AzureFunctionRulePost.Target, status: String? = nil) {
+            self.requestMode = requestMode
+            self.source = source
+            self.target = target
+            self.status = status
+            self.ruleType = .httpAzureFunction
+        }
+
+        private init(ruleType: Ably.Control.AzureFunctionRulePost.RuleType, requestMode: String, source: Ably.Control.RuleSource, target: Ably.Control.AzureFunctionRulePost.Target, status: String?) {
+            self.ruleType = ruleType
+            self.requestMode = requestMode
+            self.source = source
+            self.target = target
+            self.status = status
+        }
+    }
+}
+
+extension Ably.Control.AzureFunctionRulePost.RuleType {
+    public var description: String { rawValue }
+}
+
+extension Ably.Control.AzureFunctionRulePost.Target {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Headers: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var value: String?
+
+        public init(name: String? = nil, value: String? = nil) {
+            self.name = name
+            self.value = value
+        }
+    }
+}
+
+extension Ably.Control.AzureFunctionRulePost {
+    public enum RuleType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case httpAzureFunction = "http/azure-function"
+    }
+}
+
+extension Ably.Control.AzureFunctionRulePost {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Target: Hashable, Sendable, JSON.Coded {
+        @Named("azureAppId")
+        public var azureAppId: String
+        @Named("azureFunctionName")
+        public var azureFunctionName: String
+        public var headers: [Ably.Control.AzureFunctionRulePost.Target.Headers]?
+        @Named("signingKeyId")
+        public var signingKeyId: String?
+        public var enveloped: Bool?
+        public var format: String?
+
+        public init(
+            azureAppId: String,
+            azureFunctionName: String,
+            headers: [Ably.Control.AzureFunctionRulePost.Target.Headers]? = nil,
+            signingKeyId: String? = nil,
+            enveloped: Bool? = nil,
+            format: String? = nil
+        ) {
+            self.azureAppId = azureAppId
+            self.azureFunctionName = azureFunctionName
+            self.headers = headers
+            self.signingKeyId = signingKeyId
+            self.enveloped = enveloped
+            self.format = format
+        }
+    }
+}

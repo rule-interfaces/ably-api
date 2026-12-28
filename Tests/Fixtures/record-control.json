@@ -1,0 +1,1068 @@
+{
+  "calls": {
+    "DELETE /apps/{app_id}": "app(_:).delete",
+    "DELETE /apps/{app_id}/namespaces/{namespace_id}": "app(_:).namespace(_:).delete",
+    "DELETE /apps/{app_id}/queues/{queue_id}": "app(_:).queue(_:).delete",
+    "DELETE /apps/{app_id}/rules/{rule_id}": "app(_:).rule(_:).delete",
+    "GET /accounts/{account_id}/apps": "account(_:).apps.list",
+    "GET /accounts/{account_id}/stats": "account(_:).stats.list",
+    "GET /apps/{app_id}/keys": "app(_:).keys.list",
+    "GET /apps/{app_id}/namespaces": "app(_:).namespaces.list",
+    "GET /apps/{app_id}/queues": "app(_:).queues.list",
+    "GET /apps/{app_id}/rules": "app(_:).rules.list",
+    "GET /apps/{app_id}/rules/{rule_id}": "app(_:).rule(_:).get",
+    "GET /apps/{app_id}/stats": "app(_:).stats.list",
+    "GET /me": "me.get",
+    "PATCH /apps/{app_id}": "app(_:).update",
+    "PATCH /apps/{app_id}/keys/{key_id}": "app(_:).key(_:).update",
+    "PATCH /apps/{app_id}/namespaces/{namespace_id}": "app(_:).namespace(_:).update",
+    "PATCH /apps/{app_id}/rules/{rule_id}": "app(_:).rule(_:).update",
+    "POST /accounts/{account_id}/apps": "account(_:).apps.create",
+    "POST /apps/{app_id}/keys": "app(_:).keys.create",
+    "POST /apps/{app_id}/keys/{key_id}/revoke": "app(_:).key(_:).revoke",
+    "POST /apps/{app_id}/namespaces": "app(_:).namespaces.create",
+    "POST /apps/{app_id}/pkcs12": "app(_:).pkcs12",
+    "POST /apps/{app_id}/queues": "app(_:).queues.create",
+    "POST /apps/{app_id}/rules": "app(_:).rules.create"
+  },
+  "cases": {
+    "Ably.Control.API.Accounts.Apps.Request.Create.ApnsAuthType": {
+      "certificate": "certificate",
+      "token": "token"
+    },
+    "Ably.Control.API.Accounts.Stats.Request.ListQuery.Direction": {
+      "backwards": "backwards",
+      "forwards": "forwards"
+    },
+    "Ably.Control.API.Accounts.Stats.Request.ListQuery.Unit": {
+      "day": "day",
+      "hour": "hour",
+      "minute": "minute",
+      "month": "month"
+    },
+    "Ably.Control.API.Apps.Request.Update.ApnsAuthType": {
+      "certificate": "certificate",
+      "token": "token"
+    },
+    "Ably.Control.API.Apps.Stats.Request.ListQuery.Direction": {
+      "backwards": "backwards",
+      "forwards": "forwards"
+    },
+    "Ably.Control.API.Apps.Stats.Request.ListQuery.Unit": {
+      "day": "day",
+      "hour": "hour",
+      "minute": "minute",
+      "month": "month"
+    },
+    "Ably.Control.AmqpExternalRulePatch.RuleType": {
+      "amqp/external": "amqpExternal"
+    },
+    "Ably.Control.AmqpExternalRulePost.RuleType": {
+      "amqp/external": "amqpExternal"
+    },
+    "Ably.Control.AmqpExternalRuleResponse.RuleType": {
+      "amqp/external": "amqpExternal"
+    },
+    "Ably.Control.AmqpRulePatch.RuleType": {
+      "amqp": "amqp"
+    },
+    "Ably.Control.AmqpRulePost.RuleType": {
+      "amqp": "amqp"
+    },
+    "Ably.Control.AmqpRuleResponse.RuleType": {
+      "amqp": "amqp"
+    },
+    "Ably.Control.AppResponse.ApnsAuthType": {
+      "certificate": "certificate",
+      "token": "token"
+    },
+    "Ably.Control.AwsKinesisRulePatch.RuleType": {
+      "aws/kinesis": "awsKinesis"
+    },
+    "Ably.Control.AwsKinesisRulePatch.Target.Authentication": {
+      "aws_access_keys": "awsAccessKeys",
+      "aws_assume_role": "awsAssumeRole"
+    },
+    "Ably.Control.AwsKinesisRulePost.RuleType": {
+      "aws/kinesis": "awsKinesis"
+    },
+    "Ably.Control.AwsKinesisRulePost.Target.Authentication": {
+      "aws_access_keys": "awsAccessKeys",
+      "aws_assume_role": "awsAssumeRole"
+    },
+    "Ably.Control.AwsKinesisRuleResponse.RuleType": {
+      "aws/kinesis": "awsKinesis"
+    },
+    "Ably.Control.AwsKinesisRuleResponse.Target.Authentication": {
+      "aws_access_keys_response": "awsAccessKeysResponse",
+      "aws_assume_role": "awsAssumeRole"
+    },
+    "Ably.Control.AwsLambdaRulePatch.RuleType": {
+      "aws/lambda": "awsLambda"
+    },
+    "Ably.Control.AwsLambdaRulePatch.Target.Authentication": {
+      "aws_access_keys": "awsAccessKeys",
+      "aws_assume_role": "awsAssumeRole"
+    },
+    "Ably.Control.AwsLambdaRulePost.RuleType": {
+      "aws/lambda": "awsLambda"
+    },
+    "Ably.Control.AwsLambdaRulePost.Target.Authentication": {
+      "aws_access_keys": "awsAccessKeys",
+      "aws_assume_role": "awsAssumeRole"
+    },
+    "Ably.Control.AwsLambdaRuleResponse.RuleType": {
+      "aws/lambda": "awsLambda"
+    },
+    "Ably.Control.AwsLambdaRuleResponse.Target.Authentication": {
+      "aws_access_keys_response": "awsAccessKeysResponse",
+      "aws_assume_role": "awsAssumeRole"
+    },
+    "Ably.Control.AwsSqsRulePatch.RuleType": {
+      "aws/sqs": "awsSqs"
+    },
+    "Ably.Control.AwsSqsRulePatch.Target.Authentication": {
+      "aws_access_keys": "awsAccessKeys",
+      "aws_assume_role": "awsAssumeRole"
+    },
+    "Ably.Control.AwsSqsRulePost.RuleType": {
+      "aws/sqs": "awsSqs"
+    },
+    "Ably.Control.AwsSqsRulePost.Target.Authentication": {
+      "aws_access_keys": "awsAccessKeys",
+      "aws_assume_role": "awsAssumeRole"
+    },
+    "Ably.Control.AwsSqsRuleResponse.RuleType": {
+      "aws/sqs": "awsSqs"
+    },
+    "Ably.Control.AwsSqsRuleResponse.Target.Authentication": {
+      "aws_access_keys_response": "awsAccessKeysResponse",
+      "aws_assume_role": "awsAssumeRole"
+    },
+    "Ably.Control.AzureFunctionRulePatch.RuleType": {
+      "http/azure-function": "httpAzureFunction"
+    },
+    "Ably.Control.AzureFunctionRulePost.RuleType": {
+      "http/azure-function": "httpAzureFunction"
+    },
+    "Ably.Control.AzureFunctionRuleResponse.RuleType": {
+      "http/azure-function": "httpAzureFunction"
+    },
+    "Ably.Control.AzureTextModerationRulePatch.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.AzureTextModerationRulePatch.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.AzureTextModerationRulePatch.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.AzureTextModerationRulePatch.RuleType": {
+      "azure/text-moderation": "azureTextModeration"
+    },
+    "Ably.Control.AzureTextModerationRulePost.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.AzureTextModerationRulePost.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.AzureTextModerationRulePost.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.AzureTextModerationRulePost.RuleType": {
+      "azure/text-moderation": "azureTextModeration"
+    },
+    "Ably.Control.AzureTextModerationRuleResponse.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.AzureTextModerationRuleResponse.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.AzureTextModerationRuleResponse.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.AzureTextModerationRuleResponse.RuleType": {
+      "azure/text-moderation": "azureTextModeration"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRulePatch.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRulePatch.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRulePatch.RuleType": {
+      "aws/lambda/before-publish": "awsLambdaBeforePublish"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRulePatch.Target.Authentication": {
+      "aws_access_keys": "awsAccessKeys",
+      "aws_assume_role": "awsAssumeRole"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRulePost.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRulePost.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRulePost.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRulePost.RuleType": {
+      "aws/lambda/before-publish": "awsLambdaBeforePublish"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRulePost.Target.Authentication": {
+      "aws_access_keys": "awsAccessKeys",
+      "aws_assume_role": "awsAssumeRole"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRuleResponse.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRuleResponse.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRuleResponse.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRuleResponse.RuleType": {
+      "aws/lambda/before-publish": "awsLambdaBeforePublish"
+    },
+    "Ably.Control.BeforePublishAwsLambdaRuleResponse.Target.Authentication": {
+      "aws_access_keys_response": "awsAccessKeysResponse",
+      "aws_assume_role": "awsAssumeRole"
+    },
+    "Ably.Control.BeforePublishWebhookRulePatch.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.BeforePublishWebhookRulePatch.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.BeforePublishWebhookRulePatch.RuleType": {
+      "http/before-publish": "httpBeforePublish"
+    },
+    "Ably.Control.BeforePublishWebhookRulePost.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.BeforePublishWebhookRulePost.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.BeforePublishWebhookRulePost.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.BeforePublishWebhookRulePost.RuleType": {
+      "http/before-publish": "httpBeforePublish"
+    },
+    "Ably.Control.BeforePublishWebhookRuleResponse.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.BeforePublishWebhookRuleResponse.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.BeforePublishWebhookRuleResponse.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.BeforePublishWebhookRuleResponse.RuleType": {
+      "http/before-publish": "httpBeforePublish"
+    },
+    "Ably.Control.BodyguardTextModerationRulePatch.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.BodyguardTextModerationRulePatch.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.BodyguardTextModerationRulePatch.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.BodyguardTextModerationRulePatch.RuleType": {
+      "bodyguard/text-moderation": "bodyguardTextModeration"
+    },
+    "Ably.Control.BodyguardTextModerationRulePost.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.BodyguardTextModerationRulePost.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.BodyguardTextModerationRulePost.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.BodyguardTextModerationRulePost.RuleType": {
+      "bodyguard/text-moderation": "bodyguardTextModeration"
+    },
+    "Ably.Control.BodyguardTextModerationRuleResponse.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.BodyguardTextModerationRuleResponse.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.BodyguardTextModerationRuleResponse.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.BodyguardTextModerationRuleResponse.RuleType": {
+      "bodyguard/text-moderation": "bodyguardTextModeration"
+    },
+    "Ably.Control.CloudflareWorkerRulePatch.RuleType": {
+      "http/cloudflare-worker": "httpCloudflareWorker"
+    },
+    "Ably.Control.CloudflareWorkerRulePost.RuleType": {
+      "http/cloudflare-worker": "httpCloudflareWorker"
+    },
+    "Ably.Control.CloudflareWorkerRuleResponse.RuleType": {
+      "http/cloudflare-worker": "httpCloudflareWorker"
+    },
+    "Ably.Control.GoogleCloudFunctionRulePatch.RuleType": {
+      "http/google-cloud-function": "httpGoogleCloudFunction"
+    },
+    "Ably.Control.GoogleCloudFunctionRulePost.RuleType": {
+      "http/google-cloud-function": "httpGoogleCloudFunction"
+    },
+    "Ably.Control.GoogleCloudFunctionRuleResponse.RuleType": {
+      "http/google-cloud-function": "httpGoogleCloudFunction"
+    },
+    "Ably.Control.HiveDashboardRulePatch.RuleType": {
+      "hive/dashboard": "hiveDashboard"
+    },
+    "Ably.Control.HiveDashboardRulePost.InvocationMode": {
+      "AFTER_PUBLISH": "afterPublish"
+    },
+    "Ably.Control.HiveDashboardRulePost.RuleType": {
+      "hive/dashboard": "hiveDashboard"
+    },
+    "Ably.Control.HiveDashboardRuleResponse.InvocationMode": {
+      "AFTER_PUBLISH": "afterPublish"
+    },
+    "Ably.Control.HiveDashboardRuleResponse.RuleType": {
+      "hive/dashboard": "hiveDashboard"
+    },
+    "Ably.Control.HiveTextModelOnlyRulePatch.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.HiveTextModelOnlyRulePatch.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.HiveTextModelOnlyRulePatch.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.HiveTextModelOnlyRulePatch.RuleType": {
+      "hive/text-model-only": "hiveTextModelOnly"
+    },
+    "Ably.Control.HiveTextModelOnlyRulePost.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.HiveTextModelOnlyRulePost.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.HiveTextModelOnlyRulePost.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.HiveTextModelOnlyRulePost.RuleType": {
+      "hive/text-model-only": "hiveTextModelOnly"
+    },
+    "Ably.Control.HiveTextModelOnlyRuleResponse.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.HiveTextModelOnlyRuleResponse.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.HiveTextModelOnlyRuleResponse.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.HiveTextModelOnlyRuleResponse.RuleType": {
+      "hive/text-model-only": "hiveTextModelOnly"
+    },
+    "Ably.Control.HttpRulePatch.RuleType": {
+      "http": "http"
+    },
+    "Ably.Control.HttpRulePost.RuleType": {
+      "http": "http"
+    },
+    "Ably.Control.HttpRuleResponse.RuleType": {
+      "http": "http"
+    },
+    "Ably.Control.IftttRulePatch.RuleType": {
+      "http/ifttt": "httpIfttt"
+    },
+    "Ably.Control.IftttRulePost.RuleType": {
+      "http/ifttt": "httpIfttt"
+    },
+    "Ably.Control.IftttRuleResponse.RuleType": {
+      "http/ifttt": "httpIfttt"
+    },
+    "Ably.Control.IngressMongodbChangestreamRulePatch.RuleType": {
+      "ingress/mongodb": "ingressMongodb"
+    },
+    "Ably.Control.IngressMongodbChangestreamRulePatch.Target.FullDocument": {
+      "off": "off",
+      "updateLookup": "updateLookup",
+      "whenAvailable": "whenAvailable"
+    },
+    "Ably.Control.IngressMongodbChangestreamRulePatch.Target.FullDocumentBeforeChange": {
+      "off": "off",
+      "whenAvailable": "whenAvailable"
+    },
+    "Ably.Control.IngressMongodbChangestreamRulePatch.Target.PrimarySite": {
+      "eu-central-1-A": "euCentral1A",
+      "eu-west-1-A": "euWest1A",
+      "us-east-1-A": "usEast1A",
+      "us-east-2-A": "usEast2A",
+      "us-west-1-A": "usWest1A"
+    },
+    "Ably.Control.IngressMongodbChangestreamRulePost.RuleType": {
+      "ingress/mongodb": "ingressMongodb"
+    },
+    "Ably.Control.IngressMongodbChangestreamRulePost.Target.FullDocument": {
+      "off": "off",
+      "updateLookup": "updateLookup",
+      "whenAvailable": "whenAvailable"
+    },
+    "Ably.Control.IngressMongodbChangestreamRulePost.Target.FullDocumentBeforeChange": {
+      "off": "off",
+      "whenAvailable": "whenAvailable"
+    },
+    "Ably.Control.IngressMongodbChangestreamRulePost.Target.PrimarySite": {
+      "eu-central-1-A": "euCentral1A",
+      "eu-west-1-A": "euWest1A",
+      "us-east-1-A": "usEast1A",
+      "us-east-2-A": "usEast2A",
+      "us-west-1-A": "usWest1A"
+    },
+    "Ably.Control.IngressMongodbChangestreamRuleResponse.RuleType": {
+      "ingress/mongodb": "ingressMongodb"
+    },
+    "Ably.Control.IngressMongodbChangestreamRuleResponse.Target.FullDocument": {
+      "off": "off",
+      "updateLookup": "updateLookup",
+      "whenAvailable": "whenAvailable"
+    },
+    "Ably.Control.IngressMongodbChangestreamRuleResponse.Target.FullDocumentBeforeChange": {
+      "off": "off",
+      "whenAvailable": "whenAvailable"
+    },
+    "Ably.Control.IngressMongodbChangestreamRuleResponse.Target.PrimarySite": {
+      "eu-central-1-A": "euCentral1A",
+      "eu-west-1-A": "euWest1A",
+      "us-east-1-A": "usEast1A",
+      "us-east-2-A": "usEast2A",
+      "us-west-1-A": "usWest1A"
+    },
+    "Ably.Control.IngressPostgresOutboxRulePatch.RuleType": {
+      "ingress-postgres-outbox": "ingressPostgresOutbox"
+    },
+    "Ably.Control.IngressPostgresOutboxRulePatch.Target.SslMode": {
+      "prefer": "prefer",
+      "require": "require",
+      "verify-ca": "verifyCa",
+      "verify-full": "verifyFull"
+    },
+    "Ably.Control.IngressPostgresOutboxRulePost.RuleType": {
+      "ingress-postgres-outbox": "ingressPostgresOutbox"
+    },
+    "Ably.Control.IngressPostgresOutboxRulePost.Target.SslMode": {
+      "prefer": "prefer",
+      "require": "require",
+      "verify-ca": "verifyCa",
+      "verify-full": "verifyFull"
+    },
+    "Ably.Control.IngressPostgresOutboxRuleResponse.RuleType": {
+      "ingress-postgres-outbox": "ingressPostgresOutbox"
+    },
+    "Ably.Control.IngressPostgresOutboxRuleResponse.Target.SslMode": {
+      "prefer": "prefer",
+      "require": "require",
+      "verify-ca": "verifyCa",
+      "verify-full": "verifyFull"
+    },
+    "Ably.Control.KafkaRulePatch.RuleType": {
+      "kafka": "kafka"
+    },
+    "Ably.Control.KafkaRulePatch.Target.Auth.Sasl.Mechanism": {
+      "plain": "plain",
+      "scram-sha-256": "scramSha256",
+      "scram-sha-512": "scramSha512"
+    },
+    "Ably.Control.KafkaRulePost.RuleType": {
+      "kafka": "kafka"
+    },
+    "Ably.Control.KafkaRulePost.Target.Auth.Sasl.Mechanism": {
+      "plain": "plain",
+      "scram-sha-256": "scramSha256",
+      "scram-sha-512": "scramSha512"
+    },
+    "Ably.Control.KafkaRuleResponse.RuleType": {
+      "kafka": "kafka"
+    },
+    "Ably.Control.KafkaRuleResponse.Target.Auth.Sasl.Mechanism": {
+      "plain": "plain",
+      "scram-sha-256": "scramSha256",
+      "scram-sha-512": "scramSha512"
+    },
+    "Ably.Control.PulsarRulePatch.RuleType": {
+      "pulsar": "pulsar"
+    },
+    "Ably.Control.PulsarRulePost.RuleType": {
+      "pulsar": "pulsar"
+    },
+    "Ably.Control.PulsarRuleResponse.RuleType": {
+      "pulsar": "pulsar"
+    },
+    "Ably.Control.PulsarTokenAuth.AuthenticationMode": {
+      "token": "token"
+    },
+    "Ably.Control.RulePatch": {
+      "amqp_external_rule_patch": "amqpExternalRulePatch",
+      "amqp_rule_patch": "amqpRulePatch",
+      "aws_kinesis_rule_patch": "awsKinesisRulePatch",
+      "aws_lambda_rule_patch": "awsLambdaRulePatch",
+      "aws_sqs_rule_patch": "awsSqsRulePatch",
+      "azure_function_rule_patch": "azureFunctionRulePatch",
+      "azure_text_moderation_rule_patch": "azureTextModerationRulePatch",
+      "before_publish_aws_lambda_rule_patch": "beforePublishAwsLambdaRulePatch",
+      "before_publish_webhook_rule_patch": "beforePublishWebhookRulePatch",
+      "bodyguard_text_moderation_rule_patch": "bodyguardTextModerationRulePatch",
+      "cloudflare_worker_rule_patch": "cloudflareWorkerRulePatch",
+      "google_cloud_function_rule_patch": "googleCloudFunctionRulePatch",
+      "hive_dashboard_rule_patch": "hiveDashboardRulePatch",
+      "hive_text_model_only_rule_patch": "hiveTextModelOnlyRulePatch",
+      "http_rule_patch": "httpRulePatch",
+      "ifttt_rule_patch": "iftttRulePatch",
+      "ingress_mongodb_changestream_rule_patch": "ingressMongodbChangestreamRulePatch",
+      "ingress_postgres_outbox_rule_patch": "ingressPostgresOutboxRulePatch",
+      "kafka_rule_patch": "kafkaRulePatch",
+      "pulsar_rule_patch": "pulsarRulePatch",
+      "tisane_text_moderation_rule_patch": "tisaneTextModerationRulePatch",
+      "zapier_rule_patch": "zapierRulePatch"
+    },
+    "Ably.Control.RulePost": {
+      "amqp_external_rule_post": "amqpExternalRulePost",
+      "amqp_rule_post": "amqpRulePost",
+      "aws_kinesis_rule_post": "awsKinesisRulePost",
+      "aws_lambda_rule_post": "awsLambdaRulePost",
+      "aws_sqs_rule_post": "awsSqsRulePost",
+      "azure_function_rule_post": "azureFunctionRulePost",
+      "azure_text_moderation_rule_post": "azureTextModerationRulePost",
+      "before_publish_aws_lambda_rule_post": "beforePublishAwsLambdaRulePost",
+      "before_publish_webhook_rule_post": "beforePublishWebhookRulePost",
+      "bodyguard_text_moderation_rule_post": "bodyguardTextModerationRulePost",
+      "cloudflare_worker_rule_post": "cloudflareWorkerRulePost",
+      "google_cloud_function_rule_post": "googleCloudFunctionRulePost",
+      "hive_dashboard_rule_post": "hiveDashboardRulePost",
+      "hive_text_model_only_rule_post": "hiveTextModelOnlyRulePost",
+      "http_rule_post": "httpRulePost",
+      "ifttt_rule_post": "iftttRulePost",
+      "ingress_mongodb_changestream_rule_post": "ingressMongodbChangestreamRulePost",
+      "ingress_postgres_outbox_rule_post": "ingressPostgresOutboxRulePost",
+      "kafka_rule_post": "kafkaRulePost",
+      "pulsar_rule_post": "pulsarRulePost",
+      "tisane_text_moderation_rule_post": "tisaneTextModerationRulePost",
+      "zapier_rule_post": "zapierRulePost"
+    },
+    "Ably.Control.RuleResponse": {
+      "amqp_external_rule_response": "amqpExternalRuleResponse",
+      "amqp_rule_response": "amqpRuleResponse",
+      "aws_kinesis_rule_response": "awsKinesisRuleResponse",
+      "aws_lambda_rule_response": "awsLambdaRuleResponse",
+      "aws_sqs_rule_response": "awsSqsRuleResponse",
+      "azure_function_rule_response": "azureFunctionRuleResponse",
+      "azure_text_moderation_rule_response": "azureTextModerationRuleResponse",
+      "before_publish_aws_lambda_rule_response": "beforePublishAwsLambdaRuleResponse",
+      "before_publish_webhook_rule_response": "beforePublishWebhookRuleResponse",
+      "bodyguard_text_moderation_rule_response": "bodyguardTextModerationRuleResponse",
+      "cloudflare_worker_rule_response": "cloudflareWorkerRuleResponse",
+      "google_cloud_function_rule_response": "googleCloudFunctionRuleResponse",
+      "hive_dashboard_rule_response": "hiveDashboardRuleResponse",
+      "hive_text_model_only_rule_response": "hiveTextModelOnlyRuleResponse",
+      "http_rule_response": "httpRuleResponse",
+      "ifttt_rule_response": "iftttRuleResponse",
+      "ingress_mongodb_changestream_rule_response": "ingressMongodbChangestreamRuleResponse",
+      "ingress_postgres_outbox_rule_response": "ingressPostgresOutboxRuleResponse",
+      "kafka_rule_response": "kafkaRuleResponse",
+      "pulsar_rule_response": "pulsarRuleResponse",
+      "tisane_text_moderation_rule_response": "tisaneTextModerationRuleResponse",
+      "unsupported_rule_response": "unsupportedRuleResponse",
+      "zapier_rule_response": "zapierRuleResponse"
+    },
+    "Ably.Control.TisaneTextModerationRulePatch.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.TisaneTextModerationRulePatch.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.TisaneTextModerationRulePatch.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.TisaneTextModerationRulePatch.RuleType": {
+      "tisane/text-moderation": "tisaneTextModeration"
+    },
+    "Ably.Control.TisaneTextModerationRulePost.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.TisaneTextModerationRulePost.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.TisaneTextModerationRulePost.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.TisaneTextModerationRulePost.RuleType": {
+      "tisane/text-moderation": "tisaneTextModeration"
+    },
+    "Ably.Control.TisaneTextModerationRuleResponse.BeforePublishConfig.FailedAction": {
+      "PUBLISH": "publish",
+      "REJECT": "reject"
+    },
+    "Ably.Control.TisaneTextModerationRuleResponse.BeforePublishConfig.TooManyRequestsAction": {
+      "FAIL": "fail",
+      "RETRY": "retry"
+    },
+    "Ably.Control.TisaneTextModerationRuleResponse.InvocationMode": {
+      "BEFORE_PUBLISH": "beforePublish"
+    },
+    "Ably.Control.TisaneTextModerationRuleResponse.RuleType": {
+      "tisane/text-moderation": "tisaneTextModeration"
+    },
+    "Ably.Control.UnsupportedRuleResponse.RuleType": {
+      "unsupported": "unsupported"
+    },
+    "Ably.Control.ZapierRulePatch.RuleType": {
+      "http/zapier": "httpZapier"
+    },
+    "Ably.Control.ZapierRulePost.RuleType": {
+      "http/zapier": "httpZapier"
+    },
+    "Ably.Control.ZapierRuleResponse.RuleType": {
+      "http/zapier": "httpZapier"
+    }
+  },
+  "nested": [
+    "Ably.Control.API.Accounts.Apps.Request.Create",
+    "Ably.Control.API.Accounts.Apps.Request.Create.ApnsAuthType",
+    "Ably.Control.API.Accounts.Stats.Request.ListQuery",
+    "Ably.Control.API.Accounts.Stats.Request.ListQuery.Direction",
+    "Ably.Control.API.Accounts.Stats.Request.ListQuery.Unit",
+    "Ably.Control.API.Apps.Keys.Request.Create",
+    "Ably.Control.API.Apps.Keys.Request.Update",
+    "Ably.Control.API.Apps.Namespaces.Request.Create",
+    "Ably.Control.API.Apps.Namespaces.Request.Update",
+    "Ably.Control.API.Apps.Queues.Request.Create",
+    "Ably.Control.API.Apps.Request.Pkcs12",
+    "Ably.Control.API.Apps.Request.Pkcs12.Values",
+    "Ably.Control.API.Apps.Request.Update",
+    "Ably.Control.API.Apps.Request.Update.ApnsAuthType",
+    "Ably.Control.API.Apps.Stats.Request.ListQuery",
+    "Ably.Control.API.Apps.Stats.Request.ListQuery.Direction",
+    "Ably.Control.API.Apps.Stats.Request.ListQuery.Unit",
+    "Ably.Control.AmqpExternalRulePatch.RuleType",
+    "Ably.Control.AmqpExternalRulePatch.Target",
+    "Ably.Control.AmqpExternalRulePatch.Target.Headers",
+    "Ably.Control.AmqpExternalRulePost.RuleType",
+    "Ably.Control.AmqpExternalRulePost.Target",
+    "Ably.Control.AmqpExternalRulePost.Target.Headers",
+    "Ably.Control.AmqpExternalRuleResponse.RuleType",
+    "Ably.Control.AmqpExternalRuleResponse.Target",
+    "Ably.Control.AmqpExternalRuleResponse.Target.Headers",
+    "Ably.Control.AmqpRulePatch.RuleType",
+    "Ably.Control.AmqpRulePatch.Target",
+    "Ably.Control.AmqpRulePatch.Target.Headers",
+    "Ably.Control.AmqpRulePost.RuleType",
+    "Ably.Control.AmqpRulePost.Target",
+    "Ably.Control.AmqpRulePost.Target.Headers",
+    "Ably.Control.AmqpRuleResponse.RuleType",
+    "Ably.Control.AmqpRuleResponse.Target",
+    "Ably.Control.AmqpRuleResponse.Target.Headers",
+    "Ably.Control.AppResponse.ApnsAuthType",
+    "Ably.Control.AwsKinesisRulePatch.RuleType",
+    "Ably.Control.AwsKinesisRulePatch.Target",
+    "Ably.Control.AwsKinesisRulePatch.Target.Authentication",
+    "Ably.Control.AwsKinesisRulePost.RuleType",
+    "Ably.Control.AwsKinesisRulePost.Target",
+    "Ably.Control.AwsKinesisRulePost.Target.Authentication",
+    "Ably.Control.AwsKinesisRuleResponse.RuleType",
+    "Ably.Control.AwsKinesisRuleResponse.Target",
+    "Ably.Control.AwsKinesisRuleResponse.Target.Authentication",
+    "Ably.Control.AwsLambdaRulePatch.RuleType",
+    "Ably.Control.AwsLambdaRulePatch.Target",
+    "Ably.Control.AwsLambdaRulePatch.Target.Authentication",
+    "Ably.Control.AwsLambdaRulePost.RuleType",
+    "Ably.Control.AwsLambdaRulePost.Target",
+    "Ably.Control.AwsLambdaRulePost.Target.Authentication",
+    "Ably.Control.AwsLambdaRuleResponse.RuleType",
+    "Ably.Control.AwsLambdaRuleResponse.Target",
+    "Ably.Control.AwsLambdaRuleResponse.Target.Authentication",
+    "Ably.Control.AwsSqsRulePatch.RuleType",
+    "Ably.Control.AwsSqsRulePatch.Target",
+    "Ably.Control.AwsSqsRulePatch.Target.Authentication",
+    "Ably.Control.AwsSqsRulePost.RuleType",
+    "Ably.Control.AwsSqsRulePost.Target",
+    "Ably.Control.AwsSqsRulePost.Target.Authentication",
+    "Ably.Control.AwsSqsRuleResponse.RuleType",
+    "Ably.Control.AwsSqsRuleResponse.Target",
+    "Ably.Control.AwsSqsRuleResponse.Target.Authentication",
+    "Ably.Control.AzureFunctionRulePatch.RuleType",
+    "Ably.Control.AzureFunctionRulePatch.Target",
+    "Ably.Control.AzureFunctionRulePatch.Target.Headers",
+    "Ably.Control.AzureFunctionRulePost.RuleType",
+    "Ably.Control.AzureFunctionRulePost.Target",
+    "Ably.Control.AzureFunctionRulePost.Target.Headers",
+    "Ably.Control.AzureFunctionRuleResponse.RuleType",
+    "Ably.Control.AzureFunctionRuleResponse.Target",
+    "Ably.Control.AzureFunctionRuleResponse.Target.Headers",
+    "Ably.Control.AzureTextModerationRulePatch.BeforePublishConfig",
+    "Ably.Control.AzureTextModerationRulePatch.BeforePublishConfig.FailedAction",
+    "Ably.Control.AzureTextModerationRulePatch.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.AzureTextModerationRulePatch.InvocationMode",
+    "Ably.Control.AzureTextModerationRulePatch.RuleType",
+    "Ably.Control.AzureTextModerationRulePatch.Target",
+    "Ably.Control.AzureTextModerationRulePost.BeforePublishConfig",
+    "Ably.Control.AzureTextModerationRulePost.BeforePublishConfig.FailedAction",
+    "Ably.Control.AzureTextModerationRulePost.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.AzureTextModerationRulePost.InvocationMode",
+    "Ably.Control.AzureTextModerationRulePost.RuleType",
+    "Ably.Control.AzureTextModerationRulePost.Target",
+    "Ably.Control.AzureTextModerationRuleResponse.BeforePublishConfig",
+    "Ably.Control.AzureTextModerationRuleResponse.BeforePublishConfig.FailedAction",
+    "Ably.Control.AzureTextModerationRuleResponse.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.AzureTextModerationRuleResponse.InvocationMode",
+    "Ably.Control.AzureTextModerationRuleResponse.RuleType",
+    "Ably.Control.AzureTextModerationRuleResponse.Target",
+    "Ably.Control.BeforePublishAwsLambdaRulePatch.BeforePublishConfig",
+    "Ably.Control.BeforePublishAwsLambdaRulePatch.BeforePublishConfig.FailedAction",
+    "Ably.Control.BeforePublishAwsLambdaRulePatch.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.BeforePublishAwsLambdaRulePatch.RuleType",
+    "Ably.Control.BeforePublishAwsLambdaRulePatch.Target",
+    "Ably.Control.BeforePublishAwsLambdaRulePatch.Target.Authentication",
+    "Ably.Control.BeforePublishAwsLambdaRulePost.BeforePublishConfig",
+    "Ably.Control.BeforePublishAwsLambdaRulePost.BeforePublishConfig.FailedAction",
+    "Ably.Control.BeforePublishAwsLambdaRulePost.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.BeforePublishAwsLambdaRulePost.InvocationMode",
+    "Ably.Control.BeforePublishAwsLambdaRulePost.RuleType",
+    "Ably.Control.BeforePublishAwsLambdaRulePost.Target",
+    "Ably.Control.BeforePublishAwsLambdaRulePost.Target.Authentication",
+    "Ably.Control.BeforePublishAwsLambdaRuleResponse.BeforePublishConfig",
+    "Ably.Control.BeforePublishAwsLambdaRuleResponse.BeforePublishConfig.FailedAction",
+    "Ably.Control.BeforePublishAwsLambdaRuleResponse.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.BeforePublishAwsLambdaRuleResponse.InvocationMode",
+    "Ably.Control.BeforePublishAwsLambdaRuleResponse.RuleType",
+    "Ably.Control.BeforePublishAwsLambdaRuleResponse.Target",
+    "Ably.Control.BeforePublishAwsLambdaRuleResponse.Target.Authentication",
+    "Ably.Control.BeforePublishWebhookRulePatch.BeforePublishConfig",
+    "Ably.Control.BeforePublishWebhookRulePatch.BeforePublishConfig.FailedAction",
+    "Ably.Control.BeforePublishWebhookRulePatch.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.BeforePublishWebhookRulePatch.RuleType",
+    "Ably.Control.BeforePublishWebhookRulePatch.Target",
+    "Ably.Control.BeforePublishWebhookRulePatch.Target.Headers",
+    "Ably.Control.BeforePublishWebhookRulePost.BeforePublishConfig",
+    "Ably.Control.BeforePublishWebhookRulePost.BeforePublishConfig.FailedAction",
+    "Ably.Control.BeforePublishWebhookRulePost.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.BeforePublishWebhookRulePost.InvocationMode",
+    "Ably.Control.BeforePublishWebhookRulePost.RuleType",
+    "Ably.Control.BeforePublishWebhookRulePost.Target",
+    "Ably.Control.BeforePublishWebhookRulePost.Target.Headers",
+    "Ably.Control.BeforePublishWebhookRuleResponse.BeforePublishConfig",
+    "Ably.Control.BeforePublishWebhookRuleResponse.BeforePublishConfig.FailedAction",
+    "Ably.Control.BeforePublishWebhookRuleResponse.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.BeforePublishWebhookRuleResponse.InvocationMode",
+    "Ably.Control.BeforePublishWebhookRuleResponse.RuleType",
+    "Ably.Control.BeforePublishWebhookRuleResponse.Target",
+    "Ably.Control.BeforePublishWebhookRuleResponse.Target.Headers",
+    "Ably.Control.BodyguardTextModerationRulePatch.BeforePublishConfig",
+    "Ably.Control.BodyguardTextModerationRulePatch.BeforePublishConfig.FailedAction",
+    "Ably.Control.BodyguardTextModerationRulePatch.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.BodyguardTextModerationRulePatch.InvocationMode",
+    "Ably.Control.BodyguardTextModerationRulePatch.RuleType",
+    "Ably.Control.BodyguardTextModerationRulePatch.Target",
+    "Ably.Control.BodyguardTextModerationRulePost.BeforePublishConfig",
+    "Ably.Control.BodyguardTextModerationRulePost.BeforePublishConfig.FailedAction",
+    "Ably.Control.BodyguardTextModerationRulePost.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.BodyguardTextModerationRulePost.InvocationMode",
+    "Ably.Control.BodyguardTextModerationRulePost.RuleType",
+    "Ably.Control.BodyguardTextModerationRulePost.Target",
+    "Ably.Control.BodyguardTextModerationRuleResponse.BeforePublishConfig",
+    "Ably.Control.BodyguardTextModerationRuleResponse.BeforePublishConfig.FailedAction",
+    "Ably.Control.BodyguardTextModerationRuleResponse.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.BodyguardTextModerationRuleResponse.InvocationMode",
+    "Ably.Control.BodyguardTextModerationRuleResponse.RuleType",
+    "Ably.Control.BodyguardTextModerationRuleResponse.Target",
+    "Ably.Control.CloudflareWorkerRulePatch.RuleType",
+    "Ably.Control.CloudflareWorkerRulePatch.Target",
+    "Ably.Control.CloudflareWorkerRulePatch.Target.Headers",
+    "Ably.Control.CloudflareWorkerRulePost.RuleType",
+    "Ably.Control.CloudflareWorkerRulePost.Target",
+    "Ably.Control.CloudflareWorkerRulePost.Target.Headers",
+    "Ably.Control.CloudflareWorkerRuleResponse.RuleType",
+    "Ably.Control.CloudflareWorkerRuleResponse.Target",
+    "Ably.Control.CloudflareWorkerRuleResponse.Target.Headers",
+    "Ably.Control.GoogleCloudFunctionRulePatch.RuleType",
+    "Ably.Control.GoogleCloudFunctionRulePatch.Target",
+    "Ably.Control.GoogleCloudFunctionRulePatch.Target.Headers",
+    "Ably.Control.GoogleCloudFunctionRulePost.RuleType",
+    "Ably.Control.GoogleCloudFunctionRulePost.Target",
+    "Ably.Control.GoogleCloudFunctionRulePost.Target.Headers",
+    "Ably.Control.GoogleCloudFunctionRuleResponse.RuleType",
+    "Ably.Control.GoogleCloudFunctionRuleResponse.Target",
+    "Ably.Control.GoogleCloudFunctionRuleResponse.Target.Headers",
+    "Ably.Control.HiveDashboardRulePatch.RuleType",
+    "Ably.Control.HiveDashboardRulePatch.Target",
+    "Ably.Control.HiveDashboardRulePost.InvocationMode",
+    "Ably.Control.HiveDashboardRulePost.RuleType",
+    "Ably.Control.HiveDashboardRulePost.Target",
+    "Ably.Control.HiveDashboardRuleResponse.InvocationMode",
+    "Ably.Control.HiveDashboardRuleResponse.RuleType",
+    "Ably.Control.HiveDashboardRuleResponse.Target",
+    "Ably.Control.HiveTextModelOnlyRulePatch.BeforePublishConfig",
+    "Ably.Control.HiveTextModelOnlyRulePatch.BeforePublishConfig.FailedAction",
+    "Ably.Control.HiveTextModelOnlyRulePatch.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.HiveTextModelOnlyRulePatch.InvocationMode",
+    "Ably.Control.HiveTextModelOnlyRulePatch.RuleType",
+    "Ably.Control.HiveTextModelOnlyRulePatch.Target",
+    "Ably.Control.HiveTextModelOnlyRulePost.BeforePublishConfig",
+    "Ably.Control.HiveTextModelOnlyRulePost.BeforePublishConfig.FailedAction",
+    "Ably.Control.HiveTextModelOnlyRulePost.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.HiveTextModelOnlyRulePost.InvocationMode",
+    "Ably.Control.HiveTextModelOnlyRulePost.RuleType",
+    "Ably.Control.HiveTextModelOnlyRulePost.Target",
+    "Ably.Control.HiveTextModelOnlyRuleResponse.BeforePublishConfig",
+    "Ably.Control.HiveTextModelOnlyRuleResponse.BeforePublishConfig.FailedAction",
+    "Ably.Control.HiveTextModelOnlyRuleResponse.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.HiveTextModelOnlyRuleResponse.InvocationMode",
+    "Ably.Control.HiveTextModelOnlyRuleResponse.RuleType",
+    "Ably.Control.HiveTextModelOnlyRuleResponse.Target",
+    "Ably.Control.HttpRulePatch.RuleType",
+    "Ably.Control.HttpRulePatch.Target",
+    "Ably.Control.HttpRulePatch.Target.Headers",
+    "Ably.Control.HttpRulePost.RuleType",
+    "Ably.Control.HttpRulePost.Target",
+    "Ably.Control.HttpRulePost.Target.Headers",
+    "Ably.Control.HttpRuleResponse.RuleType",
+    "Ably.Control.HttpRuleResponse.Target",
+    "Ably.Control.HttpRuleResponse.Target.Headers",
+    "Ably.Control.IftttRulePatch.RuleType",
+    "Ably.Control.IftttRulePatch.Target",
+    "Ably.Control.IftttRulePost.RuleType",
+    "Ably.Control.IftttRulePost.Target",
+    "Ably.Control.IftttRuleResponse.RuleType",
+    "Ably.Control.IftttRuleResponse.Target",
+    "Ably.Control.IngressMongodbChangestreamRulePatch.RuleType",
+    "Ably.Control.IngressMongodbChangestreamRulePatch.Target",
+    "Ably.Control.IngressMongodbChangestreamRulePatch.Target.FullDocument",
+    "Ably.Control.IngressMongodbChangestreamRulePatch.Target.FullDocumentBeforeChange",
+    "Ably.Control.IngressMongodbChangestreamRulePatch.Target.PrimarySite",
+    "Ably.Control.IngressMongodbChangestreamRulePost.RuleType",
+    "Ably.Control.IngressMongodbChangestreamRulePost.Target",
+    "Ably.Control.IngressMongodbChangestreamRulePost.Target.FullDocument",
+    "Ably.Control.IngressMongodbChangestreamRulePost.Target.FullDocumentBeforeChange",
+    "Ably.Control.IngressMongodbChangestreamRulePost.Target.PrimarySite",
+    "Ably.Control.IngressMongodbChangestreamRuleResponse.RuleType",
+    "Ably.Control.IngressMongodbChangestreamRuleResponse.Target",
+    "Ably.Control.IngressMongodbChangestreamRuleResponse.Target.FullDocument",
+    "Ably.Control.IngressMongodbChangestreamRuleResponse.Target.FullDocumentBeforeChange",
+    "Ably.Control.IngressMongodbChangestreamRuleResponse.Target.PrimarySite",
+    "Ably.Control.IngressPostgresOutboxRulePatch.RuleType",
+    "Ably.Control.IngressPostgresOutboxRulePatch.Target",
+    "Ably.Control.IngressPostgresOutboxRulePatch.Target.SslMode",
+    "Ably.Control.IngressPostgresOutboxRulePost.RuleType",
+    "Ably.Control.IngressPostgresOutboxRulePost.Target",
+    "Ably.Control.IngressPostgresOutboxRulePost.Target.SslMode",
+    "Ably.Control.IngressPostgresOutboxRuleResponse.RuleType",
+    "Ably.Control.IngressPostgresOutboxRuleResponse.Target",
+    "Ably.Control.IngressPostgresOutboxRuleResponse.Target.SslMode",
+    "Ably.Control.KafkaRulePatch.RuleType",
+    "Ably.Control.KafkaRulePatch.Target",
+    "Ably.Control.KafkaRulePatch.Target.Auth",
+    "Ably.Control.KafkaRulePatch.Target.Auth.Sasl",
+    "Ably.Control.KafkaRulePatch.Target.Auth.Sasl.Mechanism",
+    "Ably.Control.KafkaRulePost.RuleType",
+    "Ably.Control.KafkaRulePost.Target",
+    "Ably.Control.KafkaRulePost.Target.Auth",
+    "Ably.Control.KafkaRulePost.Target.Auth.Sasl",
+    "Ably.Control.KafkaRulePost.Target.Auth.Sasl.Mechanism",
+    "Ably.Control.KafkaRuleResponse.RuleType",
+    "Ably.Control.KafkaRuleResponse.Target",
+    "Ably.Control.KafkaRuleResponse.Target.Auth",
+    "Ably.Control.KafkaRuleResponse.Target.Auth.Sasl",
+    "Ably.Control.KafkaRuleResponse.Target.Auth.Sasl.Mechanism",
+    "Ably.Control.Me.Account",
+    "Ably.Control.Me.Token",
+    "Ably.Control.Me.User",
+    "Ably.Control.PulsarRulePatch.RuleType",
+    "Ably.Control.PulsarRulePatch.Target",
+    "Ably.Control.PulsarRulePost.RuleType",
+    "Ably.Control.PulsarRulePost.Target",
+    "Ably.Control.PulsarRuleResponse.RuleType",
+    "Ably.Control.PulsarRuleResponse.Target",
+    "Ably.Control.PulsarTokenAuth.AuthenticationMode",
+    "Ably.Control.QueueResponse.Amqp",
+    "Ably.Control.QueueResponse.Messages",
+    "Ably.Control.QueueResponse.Stats",
+    "Ably.Control.QueueResponse.Stomp",
+    "Ably.Control.TisaneTextModerationRulePatch.BeforePublishConfig",
+    "Ably.Control.TisaneTextModerationRulePatch.BeforePublishConfig.FailedAction",
+    "Ably.Control.TisaneTextModerationRulePatch.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.TisaneTextModerationRulePatch.InvocationMode",
+    "Ably.Control.TisaneTextModerationRulePatch.RuleType",
+    "Ably.Control.TisaneTextModerationRulePatch.Target",
+    "Ably.Control.TisaneTextModerationRulePost.BeforePublishConfig",
+    "Ably.Control.TisaneTextModerationRulePost.BeforePublishConfig.FailedAction",
+    "Ably.Control.TisaneTextModerationRulePost.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.TisaneTextModerationRulePost.InvocationMode",
+    "Ably.Control.TisaneTextModerationRulePost.RuleType",
+    "Ably.Control.TisaneTextModerationRulePost.Target",
+    "Ably.Control.TisaneTextModerationRuleResponse.BeforePublishConfig",
+    "Ably.Control.TisaneTextModerationRuleResponse.BeforePublishConfig.FailedAction",
+    "Ably.Control.TisaneTextModerationRuleResponse.BeforePublishConfig.TooManyRequestsAction",
+    "Ably.Control.TisaneTextModerationRuleResponse.InvocationMode",
+    "Ably.Control.TisaneTextModerationRuleResponse.RuleType",
+    "Ably.Control.TisaneTextModerationRuleResponse.Target",
+    "Ably.Control.UnsupportedRuleResponse.RuleType",
+    "Ably.Control.UnsupportedRuleResponse.Target",
+    "Ably.Control.ZapierRulePatch.RuleType",
+    "Ably.Control.ZapierRulePatch.Target",
+    "Ably.Control.ZapierRulePatch.Target.Headers",
+    "Ably.Control.ZapierRulePost.RuleType",
+    "Ably.Control.ZapierRulePost.Target",
+    "Ably.Control.ZapierRulePost.Target.Headers",
+    "Ably.Control.ZapierRuleResponse.RuleType",
+    "Ably.Control.ZapierRuleResponse.Target",
+    "Ably.Control.ZapierRuleResponse.Target.Headers"
+  ],
+  "operations": {
+    "DELETE /apps/{app_id}": "apps.delete(appId:)",
+    "DELETE /apps/{app_id}/namespaces/{namespace_id}": "apps.namespaces.delete(appId:namespaceId:)",
+    "DELETE /apps/{app_id}/queues/{queue_id}": "apps.queues.delete(appId:queueId:)",
+    "DELETE /apps/{app_id}/rules/{rule_id}": "apps.rules.delete(appId:ruleId:)",
+    "GET /accounts/{account_id}/apps": "accounts.apps.list(accountId:)",
+    "GET /accounts/{account_id}/stats": "accounts.stats.list(accountId:_:)",
+    "GET /apps/{app_id}/keys": "apps.keys.list(appId:)",
+    "GET /apps/{app_id}/namespaces": "apps.namespaces.list(appId:)",
+    "GET /apps/{app_id}/queues": "apps.queues.list(appId:)",
+    "GET /apps/{app_id}/rules": "apps.rules.list(appId:)",
+    "GET /apps/{app_id}/rules/{rule_id}": "apps.rules.get(appId:ruleId:)",
+    "GET /apps/{app_id}/stats": "apps.stats.list(appId:_:)",
+    "GET /me": "me.get()",
+    "PATCH /apps/{app_id}": "apps.update(appId:_:)",
+    "PATCH /apps/{app_id}/keys/{key_id}": "apps.keys.update(appId:keyId:_:)",
+    "PATCH /apps/{app_id}/namespaces/{namespace_id}": "apps.namespaces.update(appId:namespaceId:_:)",
+    "PATCH /apps/{app_id}/rules/{rule_id}": "apps.rules.update(appId:ruleId:_:)",
+    "POST /accounts/{account_id}/apps": "accounts.apps.create(accountId:_:)",
+    "POST /apps/{app_id}/keys": "apps.keys.create(appId:_:)",
+    "POST /apps/{app_id}/keys/{key_id}/revoke": "apps.keys.revoke(appId:keyId:)",
+    "POST /apps/{app_id}/namespaces": "apps.namespaces.create(appId:_:)",
+    "POST /apps/{app_id}/pkcs12": "apps.pkcs12(appId:_:)",
+    "POST /apps/{app_id}/queues": "apps.queues.create(appId:_:)",
+    "POST /apps/{app_id}/rules": "apps.rules.create(appId:_:)"
+  },
+  "types": {
+    "account_stats_response": "AccountStatsResponse",
+    "amqp_external_rule_patch": "AmqpExternalRulePatch",
+    "amqp_external_rule_post": "AmqpExternalRulePost",
+    "amqp_external_rule_response": "AmqpExternalRuleResponse",
+    "amqp_rule_patch": "AmqpRulePatch",
+    "amqp_rule_post": "AmqpRulePost",
+    "amqp_rule_response": "AmqpRuleResponse",
+    "app_response": "AppResponse",
+    "app_stats_response": "AppStatsResponse",
+    "aws_access_keys": "AwsAccessKeys",
+    "aws_access_keys_response": "AwsAccessKeysResponse",
+    "aws_assume_role": "AwsAssumeRole",
+    "aws_kinesis_rule_patch": "AwsKinesisRulePatch",
+    "aws_kinesis_rule_post": "AwsKinesisRulePost",
+    "aws_kinesis_rule_response": "AwsKinesisRuleResponse",
+    "aws_lambda_rule_patch": "AwsLambdaRulePatch",
+    "aws_lambda_rule_post": "AwsLambdaRulePost",
+    "aws_lambda_rule_response": "AwsLambdaRuleResponse",
+    "aws_sqs_rule_patch": "AwsSqsRulePatch",
+    "aws_sqs_rule_post": "AwsSqsRulePost",
+    "aws_sqs_rule_response": "AwsSqsRuleResponse",
+    "azure_function_rule_patch": "AzureFunctionRulePatch",
+    "azure_function_rule_post": "AzureFunctionRulePost",
+    "azure_function_rule_response": "AzureFunctionRuleResponse",
+    "azure_text_moderation_rule_patch": "AzureTextModerationRulePatch",
+    "azure_text_moderation_rule_post": "AzureTextModerationRulePost",
+    "azure_text_moderation_rule_response": "AzureTextModerationRuleResponse",
+    "before_publish_aws_lambda_rule_patch": "BeforePublishAwsLambdaRulePatch",
+    "before_publish_aws_lambda_rule_post": "BeforePublishAwsLambdaRulePost",
+    "before_publish_aws_lambda_rule_response": "BeforePublishAwsLambdaRuleResponse",
+    "before_publish_webhook_rule_patch": "BeforePublishWebhookRulePatch",
+    "before_publish_webhook_rule_post": "BeforePublishWebhookRulePost",
+    "before_publish_webhook_rule_response": "BeforePublishWebhookRuleResponse",
+    "bodyguard_text_moderation_rule_patch": "BodyguardTextModerationRulePatch",
+    "bodyguard_text_moderation_rule_post": "BodyguardTextModerationRulePost",
+    "bodyguard_text_moderation_rule_response": "BodyguardTextModerationRuleResponse",
+    "cloudflare_worker_rule_patch": "CloudflareWorkerRulePatch",
+    "cloudflare_worker_rule_post": "CloudflareWorkerRulePost",
+    "cloudflare_worker_rule_response": "CloudflareWorkerRuleResponse",
+    "google_cloud_function_rule_patch": "GoogleCloudFunctionRulePatch",
+    "google_cloud_function_rule_post": "GoogleCloudFunctionRulePost",
+    "google_cloud_function_rule_response": "GoogleCloudFunctionRuleResponse",
+    "hive_dashboard_rule_patch": "HiveDashboardRulePatch",
+    "hive_dashboard_rule_post": "HiveDashboardRulePost",
+    "hive_dashboard_rule_response": "HiveDashboardRuleResponse",
+    "hive_text_model_only_rule_patch": "HiveTextModelOnlyRulePatch",
+    "hive_text_model_only_rule_post": "HiveTextModelOnlyRulePost",
+    "hive_text_model_only_rule_response": "HiveTextModelOnlyRuleResponse",
+    "http_rule_patch": "HttpRulePatch",
+    "http_rule_post": "HttpRulePost",
+    "http_rule_response": "HttpRuleResponse",
+    "ifttt_rule_patch": "IftttRulePatch",
+    "ifttt_rule_post": "IftttRulePost",
+    "ifttt_rule_response": "IftttRuleResponse",
+    "ingress_mongodb_changestream_rule_patch": "IngressMongodbChangestreamRulePatch",
+    "ingress_mongodb_changestream_rule_post": "IngressMongodbChangestreamRulePost",
+    "ingress_mongodb_changestream_rule_response": "IngressMongodbChangestreamRuleResponse",
+    "ingress_postgres_outbox_rule_patch": "IngressPostgresOutboxRulePatch",
+    "ingress_postgres_outbox_rule_post": "IngressPostgresOutboxRulePost",
+    "ingress_postgres_outbox_rule_response": "IngressPostgresOutboxRuleResponse",
+    "kafka_rule_patch": "KafkaRulePatch",
+    "kafka_rule_post": "KafkaRulePost",
+    "kafka_rule_response": "KafkaRuleResponse",
+    "key_response": "KeyResponse",
+    "me": "Me",
+    "namespace_response": "NamespaceResponse",
+    "pulsar_rule_patch": "PulsarRulePatch",
+    "pulsar_rule_post": "PulsarRulePost",
+    "pulsar_rule_response": "PulsarRuleResponse",
+    "pulsar_token_auth": "PulsarTokenAuth",
+    "queue_response": "QueueResponse",
+    "rule_patch": "RulePatch",
+    "rule_post": "RulePost",
+    "rule_response": "RuleResponse",
+    "rule_source": "RuleSource",
+    "rule_source_patch": "RuleSourcePatch",
+    "tisane_text_moderation_rule_patch": "TisaneTextModerationRulePatch",
+    "tisane_text_moderation_rule_post": "TisaneTextModerationRulePost",
+    "tisane_text_moderation_rule_response": "TisaneTextModerationRuleResponse",
+    "unsupported_rule_response": "UnsupportedRuleResponse",
+    "zapier_rule_patch": "ZapierRulePatch",
+    "zapier_rule_post": "ZapierRulePost",
+    "zapier_rule_response": "ZapierRuleResponse"
+  }
+}

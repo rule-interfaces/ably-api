@@ -1,0 +1,178 @@
+{
+  "calls": {
+    "DELETE /chat/{version}/rooms/{roomName}/messages/{serial}/reactions": "chat(_:).room(_:).message(_:).reactions.delete",
+    "GET /channels/{channelId}/object": "channel(_:).object.get",
+    "GET /channels/{channelId}/object/{objectId}": "channel(_:).object(_:).get",
+    "GET /chat/{version}/rooms/{roomName}/messages": "chat(_:).room(_:).messages.list",
+    "GET /chat/{version}/rooms/{roomName}/messages/{serial}": "chat(_:).room(_:).message(_:).get",
+    "GET /chat/{version}/rooms/{roomName}/messages/{serial}/client-reactions": "chat(_:).room(_:).message(_:).clientReactions.get",
+    "GET /chat/{version}/rooms/{roomName}/occupancy": "chat(_:).room(_:).occupancy.get",
+    "POST /channels/{channelId}/object": "channel(_:).object.publish",
+    "POST /chat/{version}/rooms/{roomName}/messages": "chat(_:).room(_:).messages.create",
+    "POST /chat/{version}/rooms/{roomName}/messages/{serial}/delete": "chat(_:).room(_:).message(_:).delete",
+    "POST /chat/{version}/rooms/{roomName}/messages/{serial}/reactions": "chat(_:).room(_:).message(_:).reactions.create",
+    "PUT /chat/{version}/rooms/{roomName}/messages/{serial}": "chat(_:).room(_:).message(_:).replace"
+  },
+  "cases": {
+    "Ably.API.Channels.Object.Reply.GetChannelIdObjectId": {
+      "LiveCounterCompact": "number",
+      "LiveCounterObjectV2": "liveCounterObjectV2",
+      "LiveMapCompact": "liveMapCompact",
+      "LiveMapObjectV2": "liveMapObjectV2"
+    },
+    "Ably.API.Channels.Object.Reply.GetChannelIdObjectId.LiveMapCompact": {
+      "LiveCounterCompact": "number",
+      "LiveMapCompact": "liveMapCompact",
+      "ObjectIdValue": "objectIdValue"
+    },
+    "Ably.API.Channels.Object.Reply.GetChannelIdQuery": {
+      "LiveCounterCompact": "number",
+      "LiveCounterObjectV2": "liveCounterObjectV2",
+      "LiveMapCompact": "liveMapCompact",
+      "LiveMapObjectV2": "liveMapObjectV2"
+    },
+    "Ably.API.Channels.Object.Reply.GetChannelIdQuery.LiveMapCompact": {
+      "LiveCounterCompact": "number",
+      "LiveMapCompact": "liveMapCompact",
+      "ObjectIdValue": "objectIdValue"
+    },
+    "Ably.API.Chat.Rooms.Messages.Reactions.Request.Create.TypeValue": {
+      "distinct": "distinct",
+      "multiple": "multiple",
+      "unique": "unique"
+    },
+    "Ably.API.Chat.Rooms.Messages.Reactions.Request.DeleteQuery.TypeValue": {
+      "distinct": "distinct",
+      "multiple": "multiple",
+      "unique": "unique"
+    },
+    "Ably.API.Chat.Rooms.Messages.Request.ListQuery.OrderBy": {
+      "newestFirst": "newestFirst",
+      "oldestFirst": "oldestFirst"
+    },
+    "Ably.LiveMapEntryV2.Data": {
+      "LiveCounterObjectV2": "liveCounterObjectV2",
+      "LiveMapObjectV2": "liveMapObjectV2",
+      "PrimitiveValue": "primitiveValue"
+    },
+    "Ably.Message.Action": {
+      "message.create": "messageCreate",
+      "message.delete": "messageDelete",
+      "message.update": "messageUpdate"
+    },
+    "Ably.Operation": {
+      "OperationCounterCreate": "operationCounterCreate",
+      "OperationCounterInc": "operationCounterInc",
+      "OperationMapCreate": "operationMapCreate",
+      "OperationMapRemove": "operationMapRemove",
+      "OperationMapSet": "operationMapSet"
+    },
+    "Ably.OperationRequest": {
+      "Operation": "operation",
+      "Operation[]": "list"
+    },
+    "Ably.PrimitiveValue": {
+      "BooleanValue": "booleanValue",
+      "BytesValue": "bytesValue",
+      "NumberValue": "numberValue",
+      "ObjectIdValue": "objectIdValue",
+      "StringValue": "stringValue"
+    }
+  },
+  "nested": [
+    "Ably.API.Channels.Object.Reply.GetChannelIdObjectId",
+    "Ably.API.Channels.Object.Reply.GetChannelIdObjectId.LiveMapCompact",
+    "Ably.API.Channels.Object.Reply.GetChannelIdQuery",
+    "Ably.API.Channels.Object.Reply.GetChannelIdQuery.LiveMapCompact",
+    "Ably.API.Channels.Object.Request.GetChannelIdObjectIdQuery",
+    "Ably.API.Channels.Object.Request.GetChannelIdQuery",
+    "Ably.API.Chat.Rooms.Messages.ClientReactions.Request.GetHeaders",
+    "Ably.API.Chat.Rooms.Messages.ClientReactions.Request.GetHeaders.Values",
+    "Ably.API.Chat.Rooms.Messages.ClientReactions.Request.GetQuery",
+    "Ably.API.Chat.Rooms.Messages.Reactions.Reply.Create",
+    "Ably.API.Chat.Rooms.Messages.Reactions.Reply.Delete",
+    "Ably.API.Chat.Rooms.Messages.Reactions.Request.Create",
+    "Ably.API.Chat.Rooms.Messages.Reactions.Request.Create.TypeValue",
+    "Ably.API.Chat.Rooms.Messages.Reactions.Request.CreateHeaders",
+    "Ably.API.Chat.Rooms.Messages.Reactions.Request.CreateHeaders.Values",
+    "Ably.API.Chat.Rooms.Messages.Reactions.Request.CreateQuery",
+    "Ably.API.Chat.Rooms.Messages.Reactions.Request.DeleteHeaders",
+    "Ably.API.Chat.Rooms.Messages.Reactions.Request.DeleteHeaders.Values",
+    "Ably.API.Chat.Rooms.Messages.Reactions.Request.DeleteQuery",
+    "Ably.API.Chat.Rooms.Messages.Reactions.Request.DeleteQuery.TypeValue",
+    "Ably.API.Chat.Rooms.Messages.Reply.ListHeaders",
+    "Ably.API.Chat.Rooms.Messages.Reply.ListHeaders.Values",
+    "Ably.API.Chat.Rooms.Messages.Request.Create",
+    "Ably.API.Chat.Rooms.Messages.Request.CreateHeaders",
+    "Ably.API.Chat.Rooms.Messages.Request.CreateHeaders.Values",
+    "Ably.API.Chat.Rooms.Messages.Request.CreateQuery",
+    "Ably.API.Chat.Rooms.Messages.Request.Delete",
+    "Ably.API.Chat.Rooms.Messages.Request.DeleteHeaders",
+    "Ably.API.Chat.Rooms.Messages.Request.DeleteHeaders.Values",
+    "Ably.API.Chat.Rooms.Messages.Request.DeleteQuery",
+    "Ably.API.Chat.Rooms.Messages.Request.GetHeaders",
+    "Ably.API.Chat.Rooms.Messages.Request.GetHeaders.Values",
+    "Ably.API.Chat.Rooms.Messages.Request.GetQuery",
+    "Ably.API.Chat.Rooms.Messages.Request.ListHeaders",
+    "Ably.API.Chat.Rooms.Messages.Request.ListHeaders.Values",
+    "Ably.API.Chat.Rooms.Messages.Request.ListQuery",
+    "Ably.API.Chat.Rooms.Messages.Request.ListQuery.OrderBy",
+    "Ably.API.Chat.Rooms.Messages.Request.Replace",
+    "Ably.API.Chat.Rooms.Messages.Request.Replace.Message",
+    "Ably.API.Chat.Rooms.Messages.Request.ReplaceHeaders",
+    "Ably.API.Chat.Rooms.Messages.Request.ReplaceHeaders.Values",
+    "Ably.API.Chat.Rooms.Messages.Request.ReplaceQuery",
+    "Ably.API.Chat.Rooms.Occupancy.Reply.Get",
+    "Ably.API.Chat.Rooms.Occupancy.Request.GetHeaders",
+    "Ably.API.Chat.Rooms.Occupancy.Request.GetHeaders.Values",
+    "Ably.API.Chat.Rooms.Occupancy.Request.GetQuery",
+    "Ably.LiveMapEntryV2.Data",
+    "Ably.MapCreateData.Entries",
+    "Ably.Message.Action",
+    "Ably.Message.Version"
+  ],
+  "operations": {
+    "DELETE /chat/{version}/rooms/{roomName}/messages/{serial}/reactions": "chat.rooms.messages.reactions.delete(version:roomName:serial:_:_:)",
+    "GET /channels/{channelId}/object": "channels.object.get(channelId:_:)",
+    "GET /channels/{channelId}/object/{objectId}": "channels.object.get(channelId:objectId:_:)",
+    "GET /chat/{version}/rooms/{roomName}/messages": "chat.rooms.messages.list(version:roomName:_:_:)",
+    "GET /chat/{version}/rooms/{roomName}/messages/{serial}": "chat.rooms.messages.get(version:roomName:serial:_:_:)",
+    "GET /chat/{version}/rooms/{roomName}/messages/{serial}/client-reactions": "chat.rooms.messages.clientReactions.get(version:roomName:serial:_:_:)",
+    "GET /chat/{version}/rooms/{roomName}/occupancy": "chat.rooms.occupancy.get(version:roomName:_:_:)",
+    "POST /channels/{channelId}/object": "channels.object.publish(channelId:_:)",
+    "POST /chat/{version}/rooms/{roomName}/messages": "chat.rooms.messages.create(version:roomName:_:_:_:)",
+    "POST /chat/{version}/rooms/{roomName}/messages/{serial}/delete": "chat.rooms.messages.delete(version:roomName:serial:_:_:_:)",
+    "POST /chat/{version}/rooms/{roomName}/messages/{serial}/reactions": "chat.rooms.messages.reactions.create(version:roomName:serial:_:_:_:)",
+    "PUT /chat/{version}/rooms/{roomName}/messages/{serial}": "chat.rooms.messages.replace(version:roomName:serial:_:_:_:)"
+  },
+  "types": {
+    "BooleanValue": "BooleanValue",
+    "BytesValue": "BytesValue",
+    "CounterCreateData": "CounterCreateData",
+    "CounterIncData": "CounterIncData",
+    "LiveCounter": "LiveCounter",
+    "LiveCounterObjectV2": "LiveCounterObjectV2",
+    "LiveMapEntryV2": "LiveMapEntryV2",
+    "LiveMapObjectV2": "LiveMapObjectV2",
+    "LiveMapV2": "LiveMapV2",
+    "MapCreateData": "MapCreateData",
+    "MapRemoveData": "MapRemoveData",
+    "MapSetData": "MapSetData",
+    "Message": "Message",
+    "MessageReactions": "MessageReactions",
+    "NumberValue": "NumberValue",
+    "ObjectIdValue": "ObjectIdValue",
+    "Operation": "Operation",
+    "OperationCounterCreate": "OperationCounterCreate",
+    "OperationCounterInc": "OperationCounterInc",
+    "OperationMapCreate": "OperationMapCreate",
+    "OperationMapRemove": "OperationMapRemove",
+    "OperationMapSet": "OperationMapSet",
+    "OperationRequest": "OperationRequest",
+    "PrimitiveValue": "PrimitiveValue",
+    "PublishResponse": "PublishResponse",
+    "StringValue": "StringValue",
+    "SummaryClientIdCounts": "SummaryClientIdCounts",
+    "SummaryClientIdList": "SummaryClientIdList"
+  }
+}
