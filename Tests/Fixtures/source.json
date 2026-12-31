@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/ably/docs/main/static/open-specs/chat.yaml",
+    "file": "Tests/Fixtures/chat.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/ably/docs/main/static/open-specs/liveobjects.yaml",
+    "file": "Tests/Fixtures/liveobjects.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/ably/docs/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/ably/docs/main/COPYRIGHT",
+    "file": "Tests/Fixtures/COPYRIGHT",
+    "unchanged": true
+  }
+]

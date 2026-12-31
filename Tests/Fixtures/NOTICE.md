@@ -1,11 +1,14 @@
 # Notice
 
 `control-v1.yaml`, `chat.yaml` and `liveobjects.yaml` in this folder are Ably's descriptions of its Control, Chat and
-LiveObjects REST APIs, copied from https://github.com/ably/docs at commit `a43551ed1` (committed 20 July 2026), where
-they stand in the folder `static/open-specs` under the same names. They were copied on 28 December 2026.
+LiveObjects REST APIs, copied from https://github.com/ably/docs, where they stand in the
+folder `static/open-specs` on `main` under the same names. The weekly update (`.github/workflows/update.yml`) copies
+`chat.yaml` and `liveobjects.yaml` again, from the addresses in `source.json`, so the history of each file says when
+its copy was made. `control-v1.yaml` is not copied by it: it was copied on 28 December 2026 at commit `a43551ed1`
+(committed 20 July 2026).
 
 They are licensed under the Apache License 2.0, whose text stands in `LICENSE` beside them as it stands in that
-repository, with its `COPYRIGHT` file beside it. This package is not affiliated with Ably.
+repository, with its `COPYRIGHT` file beside it; the update stops when either text changes. This package is not affiliated with Ably.
 
 `chat.yaml` and `liveobjects.yaml` are unchanged. `control-v1.yaml` is changed in one way: the continuation lines of
 forty lines of quoted examples and one flow mapping are indented, because a YAML reader that follows the standard
