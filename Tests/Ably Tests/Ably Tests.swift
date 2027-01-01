@@ -33,7 +33,7 @@
             let request = try await Self.sent { network in
                 let client = try Ably.client(at: Ably.realtime(), key: "app.id:secret", over: network)
                 let ably = Ably.Path(Ably.API(over: client))
-                _ = try await ably.chat("v4").room("room").messages.create(.init(clientId: "me"), .init(), .init(text: "Hello"))
+                _ = try await ably.chat("v4").room("room").messages.create(text: "Hello", clientId: "me")
             }
 
             #expect(request.method == .post)
@@ -61,7 +61,7 @@
             let request = try await Self.sent { network in
                 let client = try Ably.client(at: Ably.realtime(), token: "abc", over: network)
                 let ably = Ably.Path(Ably.API(over: client))
-                _ = try await ably.chat("v4").room("room").occupancy.get(.init(), .init(xAblyClientId: "me"))
+                _ = try await ably.chat("v4").room("room").occupancy.get(xAblyClientId: "me")
             }
 
             #expect(request.headers[IETF.RFC.`9110`.Field.Name(unchecked: "X-Ably-ClientId")].map(\.text) == ["me"])
