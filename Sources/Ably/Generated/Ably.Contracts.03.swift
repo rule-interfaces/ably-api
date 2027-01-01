@@ -87,7 +87,7 @@ extension AblyContracts.API.Chat.Rooms.Messages.Reactions.Request {
 }
 
 extension AblyContracts.API.Chat.Rooms.Messages.Reactions.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xAblyClientId: String?
 
         public init(xAblyClientId: String? = nil) {
@@ -128,7 +128,7 @@ extension AblyContracts.API.Chat.Rooms.Messages.Reactions.Request {
 }
 
 extension AblyContracts.API.Chat.Rooms.Messages.Reactions.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var xAblyClientId: String?
 
         public init(xAblyClientId: String? = nil) {

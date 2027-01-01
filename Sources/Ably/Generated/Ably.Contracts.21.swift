@@ -1,4 +1,5 @@
 public import Ably_Types
+public import JSON
 
 extension Ably.Path.ChatStep.Room {
     public struct Message: Sendable {
@@ -14,23 +15,41 @@ extension Ably.Path.ChatStep.Room {
 }
 
 extension Ably.Path.ChatStep.Room.Message {
-    public func get(_ query: AblyContracts.API.Chat.Rooms.Messages.Request.GetQuery, _ headers: AblyContracts.API.Chat.Rooms.Messages.Request.GetHeaders) async throws(Ably.Failure) -> Ably.Message {
-        try await self.contract.chat.rooms.messages.get(version: self.version, roomName: self.roomName, serial: self.serial, query, headers)
+    public func get(clientId: String? = nil, xAblyClientId: String? = nil) async throws(Ably.Failure) -> Ably.Message {
+        try await self.contract.chat.rooms.messages.get(
+            version: self.version,
+            roomName: self.roomName,
+            serial: self.serial,
+            AblyContracts.API.Chat.Rooms.Messages.Request.GetQuery(clientId: clientId),
+            AblyContracts.API.Chat.Rooms.Messages.Request.GetHeaders(xAblyClientId: xAblyClientId)
+        )
     }
 
     public func replace(
-        _ query: AblyContracts.API.Chat.Rooms.Messages.Request.ReplaceQuery,
-        _ headers: AblyContracts.API.Chat.Rooms.Messages.Request.ReplaceHeaders,
-        _ request: AblyContracts.API.Chat.Rooms.Messages.Request.Replace
+        clientId: String? = nil,
+        message: AblyContracts.API.Chat.Rooms.Messages.Request.Replace.Message? = nil,
+        description: String? = nil,
+        metadata: JSON? = nil,
+        xAblyClientId: String? = nil
     ) async throws(Ably.Failure) -> Ably.Message {
-        try await self.contract.chat.rooms.messages.replace(version: self.version, roomName: self.roomName, serial: self.serial, query, headers, request)
+        try await self.contract.chat.rooms.messages.replace(
+            version: self.version,
+            roomName: self.roomName,
+            serial: self.serial,
+            AblyContracts.API.Chat.Rooms.Messages.Request.ReplaceQuery(clientId: clientId),
+            AblyContracts.API.Chat.Rooms.Messages.Request.ReplaceHeaders(xAblyClientId: xAblyClientId),
+            AblyContracts.API.Chat.Rooms.Messages.Request.Replace(message: message, description: description, metadata: metadata)
+        )
     }
 
-    public func delete(
-        _ query: AblyContracts.API.Chat.Rooms.Messages.Request.DeleteQuery,
-        _ headers: AblyContracts.API.Chat.Rooms.Messages.Request.DeleteHeaders,
-        _ request: AblyContracts.API.Chat.Rooms.Messages.Request.Delete
-    ) async throws(Ably.Failure) -> Ably.Message {
-        try await self.contract.chat.rooms.messages.delete(version: self.version, roomName: self.roomName, serial: self.serial, query, headers, request)
+    public func delete(clientId: String? = nil, description: String? = nil, metadata: JSON? = nil, xAblyClientId: String? = nil) async throws(Ably.Failure) -> Ably.Message {
+        try await self.contract.chat.rooms.messages.delete(
+            version: self.version,
+            roomName: self.roomName,
+            serial: self.serial,
+            AblyContracts.API.Chat.Rooms.Messages.Request.DeleteQuery(clientId: clientId),
+            AblyContracts.API.Chat.Rooms.Messages.Request.DeleteHeaders(xAblyClientId: xAblyClientId),
+            AblyContracts.API.Chat.Rooms.Messages.Request.Delete(description: description, metadata: metadata)
+        )
     }
 }

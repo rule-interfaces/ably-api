@@ -172,7 +172,7 @@ extension AblyContracts.API.Chat.Rooms.Messages.Request {
 }
 
 extension AblyContracts.API.Chat.Rooms.Messages.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xAblyClientId: String?
 
         public init(xAblyClientId: String? = nil) {
@@ -194,7 +194,7 @@ extension AblyContracts.API.Chat.Rooms.Messages.Request {
 }
 
 extension AblyContracts.API.Chat.Rooms.Messages.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xAblyClientId: String?
 
         public init(xAblyClientId: String? = nil) {
@@ -231,7 +231,7 @@ extension AblyContracts.API.Chat.Rooms.Messages.Request {
 }
 
 extension AblyContracts.API.Chat.Rooms.Messages.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xAblyClientId: String?
 
         public init(xAblyClientId: String? = nil) {
@@ -253,7 +253,7 @@ extension AblyContracts.API.Chat.Rooms.Messages.Request {
 }
 
 extension AblyContracts.API.Chat.Rooms.Messages.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var xAblyClientId: String?
 
         public init(xAblyClientId: String? = nil) {
@@ -290,7 +290,7 @@ extension AblyContracts.API.Chat.Rooms.Messages.Request {
 }
 
 extension AblyContracts.API.Chat.Rooms.Messages.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var xAblyClientId: String?
 
         public init(xAblyClientId: String? = nil) {
@@ -317,7 +317,7 @@ extension AblyContracts.API.Chat.Rooms.Messages {
 }
 
 extension AblyContracts.API.Chat.Rooms.Messages.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: String?
 
         public init(link: String? = nil) {

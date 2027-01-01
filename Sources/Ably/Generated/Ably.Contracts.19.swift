@@ -1,6 +1,7 @@
 public import Ably_Types
 public import HTTP
 public import HTTP_Router_Reply
+public import JSON
 
 extension Ably.Path.ChatStep.Room {
     public struct Messages: Sendable {
@@ -16,24 +17,42 @@ extension Ably.Path.ChatStep.Room {
 
 extension Ably.Path.ChatStep.Room.Messages {
     public func list(
-        _ query: AblyContracts.API.Chat.Rooms.Messages.Request.ListQuery,
-        _ headers: AblyContracts.API.Chat.Rooms.Messages.Request.ListHeaders
+        limit: Int64? = nil,
+        fromSerial: String? = nil,
+        orderBy: AblyContracts.API.Chat.Rooms.Messages.Request.ListQuery.OrderBy? = nil,
+        clientId: String? = nil,
+        xAblyClientId: String? = nil
     ) async throws(Ably.Failure) -> [Ably.Message] {
-        try await self.contract.chat.rooms.messages.list(version: self.version, roomName: self.roomName, query, headers).body
+        try await self.contract.chat.rooms.messages.list(
+            version: self.version,
+            roomName: self.roomName,
+            AblyContracts.API.Chat.Rooms.Messages.Request.ListQuery(limit: limit, fromSerial: fromSerial, orderBy: orderBy, clientId: clientId),
+            AblyContracts.API.Chat.Rooms.Messages.Request.ListHeaders(xAblyClientId: xAblyClientId)
+        ).body
     }
 
-    public func create(
-        _ query: AblyContracts.API.Chat.Rooms.Messages.Request.CreateQuery,
-        _ headers: AblyContracts.API.Chat.Rooms.Messages.Request.CreateHeaders,
-        _ request: AblyContracts.API.Chat.Rooms.Messages.Request.Create
-    ) async throws(Ably.Failure) -> Ably.Message {
-        try await self.contract.chat.rooms.messages.create(version: self.version, roomName: self.roomName, query, headers, request)
+    public func create(text: String, clientId: String? = nil, headers: JSON? = nil, metadata: JSON? = nil, xAblyClientId: String? = nil) async throws(Ably.Failure) -> Ably.Message {
+        try await self.contract.chat.rooms.messages.create(
+            version: self.version,
+            roomName: self.roomName,
+            AblyContracts.API.Chat.Rooms.Messages.Request.CreateQuery(clientId: clientId),
+            AblyContracts.API.Chat.Rooms.Messages.Request.CreateHeaders(xAblyClientId: xAblyClientId),
+            AblyContracts.API.Chat.Rooms.Messages.Request.Create(text: text, headers: headers, metadata: metadata)
+        )
     }
 
     public func listReply(
-        _ query: AblyContracts.API.Chat.Rooms.Messages.Request.ListQuery,
-        _ headers: AblyContracts.API.Chat.Rooms.Messages.Request.ListHeaders
+        limit: Int64? = nil,
+        fromSerial: String? = nil,
+        orderBy: AblyContracts.API.Chat.Rooms.Messages.Request.ListQuery.OrderBy? = nil,
+        clientId: String? = nil,
+        xAblyClientId: String? = nil
     ) async throws(Ably.Failure) -> HTTP.Reply.Message<AblyContracts.API.Chat.Rooms.Messages.Reply.ListHeaders, [Ably.Message]> {
-        try await self.contract.chat.rooms.messages.list(version: self.version, roomName: self.roomName, query, headers)
+        try await self.contract.chat.rooms.messages.list(
+            version: self.version,
+            roomName: self.roomName,
+            AblyContracts.API.Chat.Rooms.Messages.Request.ListQuery(limit: limit, fromSerial: fromSerial, orderBy: orderBy, clientId: clientId),
+            AblyContracts.API.Chat.Rooms.Messages.Request.ListHeaders(xAblyClientId: xAblyClientId)
+        )
     }
 }

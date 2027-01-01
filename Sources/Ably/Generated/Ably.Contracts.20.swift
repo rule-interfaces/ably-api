@@ -13,10 +13,12 @@ extension Ably.Path.ChatStep.Room {
 }
 
 extension Ably.Path.ChatStep.Room.Occupancy {
-    public func get(
-        _ query: AblyContracts.API.Chat.Rooms.Occupancy.Request.GetQuery,
-        _ headers: AblyContracts.API.Chat.Rooms.Occupancy.Request.GetHeaders
-    ) async throws(Ably.Failure) -> AblyContracts.API.Chat.Rooms.Occupancy.Reply.Get {
-        try await self.contract.chat.rooms.occupancy.get(version: self.version, roomName: self.roomName, query, headers)
+    public func get(clientId: String? = nil, xAblyClientId: String? = nil) async throws(Ably.Failure) -> AblyContracts.API.Chat.Rooms.Occupancy.Reply.Get {
+        try await self.contract.chat.rooms.occupancy.get(
+            version: self.version,
+            roomName: self.roomName,
+            AblyContracts.API.Chat.Rooms.Occupancy.Request.GetQuery(clientId: clientId),
+            AblyContracts.API.Chat.Rooms.Occupancy.Request.GetHeaders(xAblyClientId: xAblyClientId)
+        )
     }
 }

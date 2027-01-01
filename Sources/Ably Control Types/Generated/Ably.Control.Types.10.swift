@@ -20,7 +20,7 @@ extension Ably.Control {
 }
 
 extension Ably.Control.Me {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Token: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var name: String

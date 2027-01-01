@@ -14,10 +14,13 @@ extension Ably.Path.ChatStep.Room.Message {
 }
 
 extension Ably.Path.ChatStep.Room.Message.ClientReactions {
-    public func get(
-        _ query: AblyContracts.API.Chat.Rooms.Messages.ClientReactions.Request.GetQuery,
-        _ headers: AblyContracts.API.Chat.Rooms.Messages.ClientReactions.Request.GetHeaders
-    ) async throws(Ably.Failure) -> Ably.MessageReactions {
-        try await self.contract.chat.rooms.messages.clientReactions.get(version: self.version, roomName: self.roomName, serial: self.serial, query, headers)
+    public func get(forClientId: String? = nil, clientId: String? = nil, xAblyClientId: String? = nil) async throws(Ably.Failure) -> Ably.MessageReactions {
+        try await self.contract.chat.rooms.messages.clientReactions.get(
+            version: self.version,
+            roomName: self.roomName,
+            serial: self.serial,
+            AblyContracts.API.Chat.Rooms.Messages.ClientReactions.Request.GetQuery(forClientId: forClientId, clientId: clientId),
+            AblyContracts.API.Chat.Rooms.Messages.ClientReactions.Request.GetHeaders(xAblyClientId: xAblyClientId)
+        )
     }
 }
