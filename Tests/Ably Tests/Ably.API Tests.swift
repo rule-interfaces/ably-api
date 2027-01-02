@@ -12,7 +12,7 @@ import Testing
 
 extension `Ably.API Tests` {
     static func json(_ text: Swift.String) throws -> JSON {
-        let bytes = text.utf8.map(Byte.init(bitPattern:))
+        let bytes = [Byte](utf8: text)
         return try JSON.coder.parse(bytes.span)
     }
 
@@ -23,7 +23,7 @@ extension `Ably.API Tests` {
     static func answering(_ status: IETF.RFC.`9110`.Status, _ body: Swift.String) -> Ably.Path {
         Ably.Path(
             Ably.API(sending: { _ in
-                HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
             })
         )
     }
@@ -114,5 +114,33 @@ extension `Ably.API Tests` {
         try Ably.Failure.refusal.serialize(failure, into: &response)
 
         #expect(try Ably.Failure.refusal.parse(&response) == failure)
+    }
+
+    @Test
+    func `a network that fails is unreachable`() {
+        #expect(Ably.Failure.unreachable(CancellationError()) == .unreachable)
+    }
+
+    @Test
+    func `an answer that cannot be read is unreadable`() async {
+        let ably = Self.answering(.ok, "not JSON")
+
+        await #expect(throws: Ably.Failure.unreadable) {
+            _ = try await ably.channel("c").object.get()
+        }
+    }
+
+    @Test
+    func `a key and the tokens do not show their values`() {
+        let key: Ably.Key = "app.id:secret"
+        let token: Ably.Token = "secret"
+        let control: Ably.Control.Token = "secret"
+
+        #expect("\(key)" == "Ably.Key(hidden)")
+        #expect("\(token)" == "Ably.Token(hidden)")
+        #expect("\(control)" == "Ably.Control.Token(hidden)")
+        #expect(Mirror(reflecting: key).children.isEmpty)
+        #expect(Mirror(reflecting: token).children.isEmpty)
+        #expect(Mirror(reflecting: control).children.isEmpty)
     }
 }
