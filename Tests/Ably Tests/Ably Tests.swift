@@ -40,7 +40,7 @@
             #expect(request.target.reference == "https://main.realtime.ably.net/chat/v4/rooms/room/messages?clientId=me")
             #expect(request.headers[.authorization].map(\.text) == ["Basic YXBwLmlkOnNlY3JldA=="])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
-            #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"text":"Hello"}"#)
+            #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"text":"Hello"}"#)
         }
 
         @Test

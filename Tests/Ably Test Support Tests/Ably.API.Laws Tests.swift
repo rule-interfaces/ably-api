@@ -14,7 +14,7 @@ extension `Ably.API.Laws Tests` {
         let call: Ably.API.Call = .channels(.object(.publish(.init(channelId: "votes", .operation(.operationCounterInc(.init(counterInc: .init(number: 1), objectId: "root")))))))
         let api = Ably.API(sending: { request in
             guard request.target.reference == "/channels/votes/object" else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: #"{"messageId":"TJPWHhMTrF:0","channel":"votes","objectIds":["root"]}"#.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"messageId":"TJPWHhMTrF:0","channel":"votes","objectIds":["root"]}"#))
         })
 
         #expect(try Ably.API.router.request(for: call).target.reference == "/channels/votes/object")
