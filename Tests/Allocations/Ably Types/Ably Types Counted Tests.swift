@@ -15,7 +15,7 @@
         @Test
         func `Parsing an alternative`() {
             let alternative = Ably.Alternatives<Bool>(read: { (_: JSON) throws(JSON.Error) in true }, write: { (_: Bool) throws(JSON.Error) in .null })
-            let bytes: [Byte] = "null".utf8.map(Byte.init(bitPattern:))
+            let bytes: [Byte] = [Byte](utf8: "null")
             Self.record("Ably.Alternatives.parse(_:)", expected: 0) {
                 do throws(JSON.Error) {
                     Benchmark.consume(try Self.parsed(by: alternative, from: bytes.span))
